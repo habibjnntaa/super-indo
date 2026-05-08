@@ -1,0 +1,236 @@
+basePath: /api/v1
+definitions:
+  superindo_internal_domain.FormCategory:
+    properties:
+      name:
+        type: string
+    type: object
+  superindo_internal_domain.FormProduct:
+    properties:
+      category_id:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+info:
+  contact: {}
+  description: Ini adalah dokumentasi API untuk sistem manajemen wallet.
+  termsOfService: http://swagger.io/terms/
+  title: API TECHNICAL TEST SUPER INDO
+  version: "1.0"
+paths:
+  /categories:
+    get:
+      consumes:
+      - application/json
+      description: Get All Categories
+      parameters:
+      - description: Limit of pagination
+        in: query
+        name: limit
+        type: integer
+      - description: Page of pagination
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Get All Categories
+      tags:
+      - Category
+    post:
+      consumes:
+      - application/json
+      description: Create Category
+      parameters:
+      - description: Payload Body for Create Category [RAW]
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/superindo_internal_domain.FormCategory'
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Category
+      tags:
+      - Category
+  /categories/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Category
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Category
+      tags:
+      - Category
+    get:
+      consumes:
+      - application/json
+      description: Get Detail Category
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Get Detail Category
+      tags:
+      - Category
+    patch:
+      consumes:
+      - application/json
+      description: Update Category
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Payload Body for Create Category [RAW]
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/superindo_internal_domain.FormCategory'
+      produces:
+      - application/json
+      responses: {}
+      summary: Update Category
+      tags:
+      - Category
+  /check-connection:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses: {}
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Get All Products
+      parameters:
+      - in: query
+        name: category_id
+        type: string
+      - in: query
+        name: search
+        type: string
+      - default: asc
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sorting
+        type: string
+      - default: name
+        enum:
+        - name
+        - price
+        - date
+        in: query
+        name: sorting_by
+        type: string
+      - description: Limit of pagination
+        in: query
+        name: limit
+        type: integer
+      - description: Page of pagination
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Get All Products
+      tags:
+      - Product
+    post:
+      consumes:
+      - application/json
+      description: Create Product
+      parameters:
+      - description: Payload Body for Create Product [RAW]
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/superindo_internal_domain.FormProduct'
+      produces:
+      - application/json
+      responses: {}
+      summary: Create Product
+      tags:
+      - Product
+  /products/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Product
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Delete Product
+      tags:
+      - Product
+    get:
+      consumes:
+      - application/json
+      description: Get Detail Product
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Get Detail Product
+      tags:
+      - Product
+    put:
+      consumes:
+      - application/json
+      description: Update Product
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Payload Body for Create Product [RAW]
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/superindo_internal_domain.FormProduct'
+      produces:
+      - application/json
+      responses: {}
+      summary: Update Product
+      tags:
+      - Product
+swagger: "2.0"

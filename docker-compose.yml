@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # Database PostgreSQL
+  postgresdb:
+    image: postgres:15-alpine
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Cache Redis
+  redis:
+    image: redis:7-alpine
+    container_name: redis_container
+    restart: always
+    command: redis-server --requirepass ${REDIS_PASS}
+    ports:
+      - "${REDIS_PORT}:6379"
+
+  # Go Application
+  app:
+    build: .
+    container_name: go_app_container
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - NAME=${NAME}
+      - PREFIX_API=${PREFIX_API}
+      - PORT=${PORT}
+      - DB_HOST=postgresdb
+      - DB_PORT=5432
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASS=${REDIS_PASS}
+    depends_on:
+      - postgresdb
+      - redis
+
+volumes:
+  postgres_data:
